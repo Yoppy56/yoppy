@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kalkulator </title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f5f7fb;
+      color: #111;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 340px;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:active { transform: translateY(1px); }
+    p { margin: 12px 0 0; color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kalkulator sederhana</h2>
+    <p>Menggunakan <code>prompt</code> dan <code>alert</code></p>
+    <button id="startBtn">Mulai Kalkulasi</button>
+    <p>Anda dapat membatalkan kapan saja dengan menekan Cancel.</p>
+  </div>
+
+  <script>
+    // Ambil elemen tombol
+    const btn = document.getElementById('startBtn');
+
+    // Fungsi untuk meminta angka yang valid (atau membatalkan)
+    function mintaAngka(message) {
+      while (true) {
+        const raw = prompt(message);
+        if (raw === null) return null; // user cancel
+        const val = raw.trim();
+        // terima angka desimal (parseFloat), tapi tolak string kosong
+        if (val === '') {
+          alert('Input kosong. Masukkan angka atau tekan Cancel untuk membatalkan.');
+          continue;
+        }
+        const num = Number(val);
+        if (!Number.isFinite(num)) {
+          alert('Bukan angka valid. Coba lagi.');
+          continue;
+        }
+        return num;
+      }
+    }
+
+    // Fungsi untuk meminta operator yang valid
+    function mintaOperator() {
+      const allowed = ['+', '-', '*', '/', 'x', '×', 'kali', 'tambah', 'kurang', 'bagi'];
+      while (true) {
+        const raw = prompt('Masukkan operator: +  -  *  /  (Anda juga bisa ketik "tambah", "kurang", "kali", "bagi")');
+        if (raw === null) return null;
+        const op = raw.trim().toLowerCase();
+        if (op === '') {
+          alert('Operator kosong. Coba lagi atau tekan Cancel untuk membatalkan.');
+          continue;
+        }
+        if (allowed.includes(op)) {
+          // normalisasi operator ke salah satu dari: + - * /
+          if (op === 'x' || op === '×' || op === 'kali') return '*';
+          if (op === 'tambah') return '+';
+          if (op === 'kurang') return '-';
+          if (op === 'bagi') return '/';
+          return op; // + - * /
+        }
+        alert('Operator tidak dikenali. Gunakan +, -, *, / atau kata "tambah/kurang/kali/bagi".');
+      }
+    }
+
+    // Fungsi untuk merapikan tampilan angka (hilangkan trailing zeros)
+    function formatResult(n) {
+      if (!Number.isFinite(n)) return String(n);
+      // jika integer, tampilkan tanpa desimal
+      if (Number.isInteger(n)) return String(n);
+      // else tampilkan sampai 10 desimal, hilangkan trailing zeros
+      return parseFloat(n.toFixed(10)).toString();
+    }
+
+    // Satu sesi kalkulasi (bisa diulang)
+    function sesiKalkulasi() {
+      const a = mintaAngka('Masukkan angka pertama:');
+      if (a === null) { alert('Dibatalkan.'); return; }
+
+      const op = mintaOperator();
+      if (op === null) { alert('Dibatalkan.'); return; }
+
+      const b = mintaAngka('Masukkan angka kedua:');
+      if (b === null) { alert('Dibatalkan.'); return; }
+
+      // Periksa pembagian dengan nol
+      if (op === '/' && b === 0) {
+        alert('Kesalahan: pembagian dengan nol tidak diperbolehkan.');
+        return;
+      }
+
+      // Hitung hasil
+      let hasil;
+      switch (op) {
+        case '+': hasil = a + b; break;
+        case '-': hasil = a - b; break;
+        case '*': hasil = a * b; break;
+        case '/': hasil = a / b; break;
+        default:
+          alert('Operator tidak dikenali (error internal).');
+          return;
+      }
+
+      const tampilan = `${formatResult(a)} ${op} ${formatResult(b)} = ${formatResult(hasil)}`;
+      alert('Hasil: ' + tampilan);
+    }
+
+    // Event listener tombol: ulangi sampai user tidak mau lagi
+    btn.addEventListener('click', () => {
+      while (true) {
+        sesiKalkulasi();
+        // tanya mau lanjut atau tidak
+        const lagi = confirm('Ingin menghitung lagi? (OK = Ya, Cancel = Tidak)');
+        if (!lagi) break;
+      }
+    });
+
+    // (Opsional) jalankan langsung sekali saat halaman dimuat
+    // window.addEventListener('load', () => btn.click());
+  </script>
+</body>
+</html>
