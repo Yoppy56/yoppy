@@ -1,0 +1,41 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+}
+
+
+.baris {
+  margin-bottom: 15px;
+}
+
+
+label {
+  display: inline-block;
+  width: 100px;           
+  text-align: right;      
+  margin-right: 10px;     
+  vertical-align: top;    
+}
+
+
+input, textarea {
+  font-size: 14px;
+  padding: 5px;
+  width: 300px;           
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: Arial;
+  box-sizing: border-box; 
+}
+
+textarea {
+  overflow-y: scroll;
+  resize: none;
+  height: 100px;          
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #66afe9;
+  box-shadow: 0 0 5px rgba(102,175,233,0.5);
+}
