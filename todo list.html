@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f7f8fa;
+      color: #222;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 18px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]{
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #d0d6df;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #2d87f0;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    ul.todo-list {
+      list-style: disc;
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    ul.todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      background: #fbfdff;
+      border: 1px solid #eef4ff;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: 1px solid #ff6b6b;
+      color: #ff6b6b;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .empty {
+      color: #666;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>To-Do List</h1>
+
+    <div class="input-row">
+      <input id="taskInput" type="text" placeholder="Tulis tugas.." aria-label="Tulis tugas" />
+      <button id="addBtn">Tambah</button>
+    </div>
+
+    <div id="listWrap">
+      <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+      <div id="emptyText" class="empty">Belum ada tugas.</div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const taskInput = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addBtn');
+    const todoList = document.getElementById('todoList');
+    const emptyText = document.getElementById('emptyText');
+
+    // In-memory array (not persistent)
+    let tasks = [];
+
+    function render() {
+      // Clear list
+      todoList.innerHTML = '';
+
+      if (tasks.length === 0) {
+        emptyText.style.display = 'block';
+      } else {
+        emptyText.style.display = 'none';
+      }
+
+      // Create list items
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+
+        // text
+        const span = document.createElement('span');
+        span.textContent = task;
+        li.appendChild(span);
+
+        // remove button
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'remove-btn';
+        removeBtn.textContent = 'Hapus';
+        removeBtn.setAttribute('aria-label', 'Hapus ' + task);
+        removeBtn.addEventListener('click', () => {
+          removeTask(index);
+        });
+        li.appendChild(removeBtn);
+
+        todoList.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (text === '') {
+        // jika kosong, fokus kembali
+        taskInput.focus();
+        return;
+      }
+      tasks.push(text);
+      taskInput.value = '';
+      taskInput.focus();
+      render();
+    }
+
+    function removeTask(idx) {
+      tasks.splice(idx, 1);
+      render();
+    }
+
+    // Event listeners
+    addBtn.addEventListener('click', addTask);
+
+    // tekan Enter untuk tambah
+    taskInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    // initial render
+    render();
+  </script>
+</body>
+</html>
