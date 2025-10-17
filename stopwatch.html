@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stopwatch</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f7f9fc;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: rgb(230, 227, 227);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      padding: 28px;
+      width: 320px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .display {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 14px 0 18px 0;
+      letter-spacing: 1px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+
+    .controls button {
+      margin: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #447dd1;
+      background: #1b1515;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .controls button:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    .controls button:active { transform: translateY(1px); }
+
+    .start { background: #10b981; color: white; border-color: #10b981; }
+    .stop  { background: #ef4444; color: white; border-color: #ef4444; }
+    .reset { background: #4264a8; color: #ffffff; }
+
+    @media (max-width: 360px) {
+      .card { width: 92%; padding: 18px; }
+      .display { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="application" aria-label="Second Stopwatch">
+    <h1>Second Stopwatch</h1>
+    <div class="display" id="display">0</div>
+    <div class="sub">Menampilkan penambahan detik secara real-time</div>
+
+    <div class="controls">
+      <button id="startBtn" class="start" aria-pressed="false">Mulai</button>
+      <button id="stopBtn" class="stop" aria-pressed="false">Berhenti</button>
+      <button id="resetBtn" class="reset">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn  = document.getElementById('stopBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let timerId = null;
+    let running = false;
+    let startTime = 0;
+    let accumulated = 0;
+
+    function getElapsedSeconds() {
+      const now = Date.now();
+      const elapsedMs = accumulated + (running ? (now - startTime) : 0);
+      return Math.floor(elapsedMs / 1000);
+    }
+
+    function updateDisplay() {
+      display.textContent = String(getElapsedSeconds());
+    }
+
+    let lastShownSeconds = -1;
+    function loop() {
+      const secs = getElapsedSeconds();
+      if (secs !== lastShownSeconds) {
+        lastShownSeconds = secs;
+        updateDisplay();
+      }
+      if (running) timerId = requestAnimationFrame(loop);
+      else timerId = null;
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      startBtn.setAttribute('aria-pressed', 'true');
+      stopBtn.setAttribute('aria-pressed', 'false');
+      startTime = Date.now();
+      lastShownSeconds = -1;
+      if (!timerId) timerId = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (!running) return;
+      running = false;
+      stopBtn.setAttribute('aria-pressed', 'true');
+      startBtn.setAttribute('aria-pressed', 'false');
+      accumulated += (Date.now() - startTime);
+      if (timerId) {
+        cancelAnimationFrame(timerId);
+        timerId = null;
+      }
+      updateDisplay();
+    }
+
+    function reset() {
+      running = false;
+      accumulated = 0;
+      startTime = 0;
+      lastShownSeconds = -1;
+      startBtn.setAttribute('aria-pressed', 'false');
+      stopBtn.setAttribute('aria-pressed', 'false');
+      if (timerId) {
+        cancelAnimationFrame(timerId);
+        timerId = null;
+      }
+      updateDisplay();
+    }
+
+    startBtn.addEventListener('click', start);
+    stopBtn.addEventListener('click', stop);
+    resetBtn.addEventListener('click', reset);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const key = e.key.toLowerCase();
+      if (key === 's') start();
+      if (key === 't') stop();
+      if (key === 'r') reset();
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
