@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -43,17 +44,54 @@
           <p class="hero-subtitle">Walau hati berantakan, jangan lupa <strong>SELALU BAHAGIA ☕</strong></p>
           <a href="#produk" class="hero-cta">Lihat Produk Kami</a>
         </div>
+
+      
+        <!-- ✅ Carousel Foto Fix -->
         <div class="col-lg-6 hero-image text-center mt-5 mt-lg-0">
-          <video controls autoplay muted loop playsinline class="hero-video">
-            <source src="D:\nathan folder\ATMI\TINGKAT 3\RPL\RPL\bts web\img\WhatsApp Video 2025-10-15 at 15.33.18.mp4" type="video/mp4">
-            Browser Anda tidak mendukung video tag.
-          </video>
+          <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+            
+            <!-- Indikator -->
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+            </div>
+
+            <!-- Carousel Items -->
+            <div class="carousel-inner rounded-4 shadow-lg">
+              <div class="carousel-item active">
+                <img src="D:\YOPPY_20236010\bts web\img\boot.jpg" class="d-block w-100 rounded-4 hero-img" alt="Foto 1">
+              </div>
+              <div class="carousel-item">
+                <img src="D:\YOPPY_20236010\bts web\img\bos.jpg" class="d-block w-100 rounded-4 hero-img" alt="Foto 2">
+              </div>
+              <div class="carousel-item">
+                <img src="D:\YOPPY_20236010\bts web\img\foto di bc.jpg" class="d-block w-100 rounded-4 hero-img" alt="Foto 3">
+              </div>
+              <div class="carousel-item">
+                <img src="D:\YOPPY_20236010\bts web\img\jualan cfd.jpg" class="d-block w-100 rounded-4 hero-img" alt="Foto 4">
+              </div>
+               <div class="carousel-item">
+                <img src="D:\YOPPY_20236010\bts web\img\suasana sore.jpg" class="d-block w-100 rounded-4 hero-img" alt="Foto 5">
+              </div>
+            </div>
+ <!-- Tombol kontrol -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Sebelumnya</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Berikutnya</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
+  <!-- Tentang -->
   <section id="tentang" class="about-section">
     <div class="container">
       <div class="row align-items-center">
@@ -67,13 +105,11 @@
             <p class="section-label">Tentang Kami</p>
             <h2 class="section-title">Gerakan Kecil dengan Cerita Besar</h2>
             <p class="section-text">
-              Kami percaya bahwa secangkir kopi bisa menyatukan banyak cerita. 
-              Berawal dari motor listrik dan semangat berbagi rasa, kami hadir setiap sore 
-              menyajikan kopi terbaik langsung ke tempat Anda.
+              Kami percaya bahwa secangkir kopi bisa menyatukan banyak cerita.
+              Berawal dari motor listrik dan semangat berbagi rasa, kami hadir setiap sore menyajikan kopi terbaik langsung ke tempat Anda.
             </p>
             <p class="section-text">
-              Setiap tegukan adalah perjalanan rasa yang kami hadirkan dengan penuh cinta 
-              dan dedikasi untuk membuat hari Anda lebih bahagia.
+              Setiap tegukan adalah perjalanan rasa yang kami hadirkan dengan penuh cinta dan dedikasi untuk membuat hari Anda lebih bahagia.
             </p>
           </div>
         </div>
@@ -165,6 +201,7 @@
     </div>
   </section>
 
+
   <!-- Location Section -->
   <section id="lokasi" class="location-section">
     <div class="container">
@@ -243,7 +280,8 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+
+  <!-- Kontak -->
   <section id="kontak" class="contact-section">
     <div class="container">
       <h2 class="contact-title">Hubungi Kami</h2>
@@ -252,61 +290,49 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p class="mb-0">© 2025 Selalu Bahagia Kopi | Kota Surakarta</p>
-    </div>
+ <footer class="text-center py-3">
+    <p class="mb-0">© 2025 Selalu Bahagia Kopi | Kota Surakarta</p>
   </footer>
 
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Script -->
   <script>
     // Navbar scroll effect
     window.addEventListener('scroll', function() {
       const navbar = document.querySelector('.navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
     });
 
-    // Smooth scroll for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
           const offsetTop = target.offsetTop - 80;
-          window.scrollTo({
-            top: offsetTop,
-            behavior: 'smooth'
-          });
+          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
         }
       });
     });
 
-    // Active nav link on scroll
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (scrollY >= (sectionTop - 100)) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-          link.classList.add('active');
-        }
-      });
+    // ✅ Carousel agar bisa diklik berkali-kali
+    const heroCarousel = document.querySelector('#heroCarousel');
+    const carousel = new bootstrap.Carousel(heroCarousel, {
+      interval: 3000,   // auto-slide tiap 3 detik
+      pause: false,     // tidak berhenti saat diklik
+      wrap: true        // ulang dari awal setelah slide terakhir
     });
+
+    // Tambahan agar tombol next/prev bisa diklik terus tanpa macet
+    document.querySelectorAll('#heroCarousel .carousel-control-prev, #heroCarousel .carousel-control-next')
+      .forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          carousel.cycle();
+        });
+      });
   </script>
 </body>
 </html>
